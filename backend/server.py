@@ -103,7 +103,7 @@ async def get_operations(limit: int = 50, skip: int = 0):
 @api_router.get("/operations/{operation_id}", response_model=Operation)
 async def get_operation(operation_id: str):
     """Get a specific operation by ID"""
-    operation = await db.operations.find_one({"id": operation_id})
+    operation = await db.operations.find_one({"id": operation_id}, {"_id": 0})
     if not operation:
         raise HTTPException(status_code=404, detail="Operation not found")
     return Operation(**operation)
