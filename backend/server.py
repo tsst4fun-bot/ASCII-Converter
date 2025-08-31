@@ -112,7 +112,7 @@ async def get_operation(operation_id: str):
 async def update_operation(operation_id: str, operation_update: OperationUpdate):
     """Update an operation (edit input and recalculate output)"""
     # First, get the existing operation
-    existing_operation = await db.operations.find_one({"id": operation_id})
+    existing_operation = await db.operations.find_one({"id": operation_id}, {"_id": 0})
     if not existing_operation:
         raise HTTPException(status_code=404, detail="Operation not found")
     
