@@ -80,7 +80,7 @@ export default function TextToAscii() {
     }
 
     try {
-      await Clipboard.setString(asciiOutput);
+      Clipboard.setString(asciiOutput);
       Alert.alert('Copied!', 'ASCII values copied to clipboard.');
     } catch (error) {
       Alert.alert('Copy Failed', 'Unable to copy to clipboard.');
@@ -106,14 +106,23 @@ export default function TextToAscii() {
                 input: inputText,
                 output: asciiOutput,
                 type: 'text-to-ascii',
-                customName: name || `Text: "${inputText.substring(0, 20)}${inputText.length > 20 ? '...' : ''}"`,
-                asciiMode: settings.asciiMode,
-                timestamp: new Date().toISOString(),
+                custom_name: name || `Text: "${inputText.substring(0, 20)}${inputText.length > 20 ? '...' : ''}"`,
+                ascii_mode: settings.asciiMode,
               };
 
-              // TODO: Save to API
-              console.log('Saving operation:', operation);
-              Alert.alert('Saved!', 'Operation saved to history.');
+              const response = await fetch(`${BACKEND_URL}/api/operations`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(operation),
+              });
+
+              if (response.ok) {
+                Alert.alert('Saved!', 'Operation saved to history.');
+              } else {
+                Alert.alert('Save Failed', 'Unable to save operation.');
+              }
             } catch (error) {
               console.error('Error saving operation:', error);
               Alert.alert('Save Failed', 'Unable to save operation.');
