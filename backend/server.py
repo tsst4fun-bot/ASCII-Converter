@@ -59,7 +59,7 @@ class SettingsUpdate(BaseModel):
 @api_router.get("/settings")
 async def get_settings():
     """Get user settings"""
-    settings = await db.settings.find_one({"user_id": "default"})
+    settings = await db.settings.find_one({"user_id": "default"}, {"_id": 0})
     if not settings:
         # Create default settings
         default_settings = Settings(user_id="default")
