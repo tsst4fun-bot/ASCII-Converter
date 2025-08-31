@@ -202,7 +202,7 @@ async def clear_all_operations():
 @api_router.get("/operations/recent/{count}")
 async def get_recent_operations(count: int = 10):
     """Get recent operations for quick access"""
-    cursor = db.operations.find().sort("timestamp", -1).limit(count)
+    cursor = db.operations.find({}, {"_id": 0}).sort("timestamp", -1).limit(count)
     operations = await cursor.to_list(length=count)
     return [Operation(**op) for op in operations]
 
