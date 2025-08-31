@@ -182,7 +182,7 @@ async def update_operation(operation_id: str, operation_update: OperationUpdate)
         raise HTTPException(status_code=400, detail="Failed to update operation")
     
     # Return updated operation
-    updated_operation = await db.operations.find_one({"id": operation_id})
+    updated_operation = await db.operations.find_one({"id": operation_id}, {"_id": 0})
     return Operation(**updated_operation)
 
 @api_router.delete("/operations/{operation_id}")
