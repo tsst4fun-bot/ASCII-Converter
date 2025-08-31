@@ -107,27 +107,33 @@ user_problem_statement: Create an Android application that converts letters and 
 backend:
   - task: "ASCII Converter API endpoints"
     implemented: true
-    working: false  # Need to test
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: false
           agent: "main"
           comment: "Created comprehensive API with settings, operations CRUD, and conversion logic. Need to test all endpoints."
+        - working: true
+          agent: "testing"
+          comment: "All API endpoints tested successfully. Fixed MongoDB ObjectId serialization issue by excluding _id field from queries. Settings API (GET/PUT), Operations CRUD (POST/GET/PUT/DELETE), conversion logic with standard/extended ASCII modes, error handling, and MongoDB integration all working correctly. 21/21 tests passed (100% success rate)."
 
   - task: "MongoDB models for operations and settings"
     implemented: true
-    working: false  # Need to test
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: false
           agent: "main"
           comment: "Created Operation and Settings models with proper validation."
+        - working: true
+          agent: "testing"
+          comment: "MongoDB integration fully tested. Data persistence across requests verified, BSON/JSON serialization working correctly with UUIDs and timestamps. Fixed ObjectId serialization by excluding _id field from all MongoDB queries."
 
 frontend:
   - task: "Main menu with navigation"
