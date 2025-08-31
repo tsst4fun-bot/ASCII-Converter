@@ -96,7 +96,7 @@ async def create_operation(operation_data: OperationCreate):
 @api_router.get("/operations", response_model=List[Operation])
 async def get_operations(limit: int = 50, skip: int = 0):
     """Get all operations with pagination"""
-    cursor = db.operations.find().sort("timestamp", -1).skip(skip).limit(limit)
+    cursor = db.operations.find({}, {"_id": 0}).sort("timestamp", -1).skip(skip).limit(limit)
     operations = await cursor.to_list(length=limit)
     return [Operation(**op) for op in operations]
 
