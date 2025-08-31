@@ -10,10 +10,11 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Clipboard,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import Clipboard from '@react-native-clipboard/clipboard';
+import Constants from 'expo-constants';
 
 interface ConversionSettings {
   asciiMode: 'standard' | 'extended';
