@@ -26,14 +26,21 @@ export default function TextToAscii() {
   const [asciiOutput, setAsciiOutput] = useState('');
   const [settings, setSettings] = useState<ConversionSettings>({ asciiMode: 'standard' });
 
+  const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL;
+
   useEffect(() => {
     loadSettings();
   }, []);
 
   const loadSettings = async () => {
     try {
-      // TODO: Load from API/storage
-      setSettings({ asciiMode: 'standard' });
+      const response = await fetch(`${BACKEND_URL}/api/settings`);
+      if (response.ok) {
+        const data = await response.json();
+        setSettings({ asciiMode: data.ascii_mode });
+      } else {
+        console.error('Failed to load settings');
+      }
     } catch (error) {
       console.error('Error loading settings:', error);
     }
